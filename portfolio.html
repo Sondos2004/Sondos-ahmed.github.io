@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sondos Ahmed — Flutter & Backend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0e0e10;
+    --surface: #18181c;
+    --surface2: #202025;
+    --border: rgba(255,255,255,0.08);
+    --text: #f0eff4;
+    --muted: #9998a8;
+    --accent: #a78bfa;
+    --accent2: #7c3aed;
+    --accent-bg: rgba(167,139,250,0.1);
+    --teal: #2dd4bf;
+    --teal-bg: rgba(45,212,191,0.09);
+    --coral: #f97316;
+    --coral-bg: rgba(249,115,22,0.09);
+    --blue: #60a5fa;
+    --blue-bg: rgba(96,165,250,0.09);
+    --green: #4ade80;
+    --green-bg: rgba(74,222,128,0.09);
+    --pink: #f472b6;
+    --pink-bg: rgba(244,114,182,0.09);
+    --amber: #fbbf24;
+    --amber-bg: rgba(251,191,36,0.09);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(14,14,16,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 56px;
+  }
+  .nav-name { font-family: 'Sora', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); }
+  .nav-name span { color: var(--accent); }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 7rem 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -80px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(124,58,237,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .avatar-wrap {
+    width: 88px; height: 88px; border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #a78bfa);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Sora', sans-serif; font-size: 26px; font-weight: 700; color: #fff;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 0 0 4px rgba(167,139,250,0.2);
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--accent); background: var(--accent-bg);
+    border: 1px solid rgba(167,139,250,0.2);
+    padding: 4px 12px; border-radius: 999px;
+    margin-bottom: 1.2rem; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Sora', sans-serif; font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700; line-height: 1.15; letter-spacing: -0.03em;
+    color: var(--text); margin-bottom: 1rem;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub { font-size: 16px; color: var(--muted); max-width: 500px; margin: 0 auto 2rem; line-height: 1.7; }
+  .contact-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 2rem; }
+  .contact-pill {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 6px 14px; border-radius: 999px;
+    text-decoration: none; transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-pill:hover { border-color: var(--accent); color: var(--text); }
+  .contact-pill i { font-size: 14px; }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; max-width: 900px; margin: 0 auto; }
+  .section-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
+  .section-title { font-family: 'Sora', sans-serif; font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin-bottom: 2rem; }
+
+  /* SKILLS */
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    font-size: 13px; padding: 5px 13px; border-radius: var(--radius-sm);
+    border: 1px solid var(--border); color: var(--muted); background: var(--surface);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .skill-tag:hover { border-color: var(--accent); color: var(--text); }
+  .skill-tag.featured { background: var(--accent-bg); border-color: rgba(167,139,250,0.3); color: var(--accent); }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .project-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.3rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .project-card:hover { border-color: rgba(167,139,250,0.35); transform: translateY(-2px); }
+  .project-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .project-icon {
+    width: 36px; height: 36px; border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0;
+  }
+  .project-badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 500; }
+  .project-card h3 { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 5px; }
+  .project-card p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+  .tag { font-size: 11px; padding: 3px 9px; border-radius: 999px; font-weight: 500; }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    padding: 1.4rem 0; border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: 1fr auto; gap: 0 1rem;
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-title { font-size: 15px; font-weight: 600; color: var(--text); }
+  .exp-company { font-size: 13px; color: var(--muted); margin: 3px 0 10px; }
+  .exp-date { font-size: 12px; color: var(--muted); white-space: nowrap; padding-top: 2px; }
+  .exp-bullets { list-style: none; padding: 0; }
+  .exp-bullets li { font-size: 13px; color: var(--muted); line-height: 1.6; padding: 1px 0; padding-left: 1rem; position: relative; }
+  .exp-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 11px; top: 3px; }
+
+  /* CERTS */
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .cert-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 12px 14px;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .cert-card i { font-size: 16px; color: var(--accent); margin-top: 2px; flex-shrink: 0; }
+  .cert-card span { font-size: 13px; color: var(--muted); line-height: 1.4; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    text-align: center; padding: 2rem; font-size: 13px; color: var(--muted);
+  }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); max-width: 900px; margin: 0 auto; }
+
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    .hero { padding: 5rem 1.2rem 3rem; }
+    section { padding: 3rem 1.2rem; }
+    .exp-item { grid-template-columns: 1fr; }
+    .exp-date { margin-top: -6px; margin-bottom: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Sondos<span>.</span></span>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="avatar-wrap">SA</div>
+  <div class="hero-tag"><i class="ti ti-map-pin"></i> Cairo, Egypt</div>
+  <h1>Sondos Ahmed<br /><span>Mohamed Elsayed</span></h1>
+  <p class="hero-sub">Flutter Mobile Developer · Backend Engineer · IoT Builder. CS student at Future University in Egypt, building cross-platform apps and scalable systems.</p>
+  <div class="contact-row">
+    <a class="contact-pill" href="tel:+201115827086"><i class="ti ti-phone"></i> +20 1115827086</a>
+    <a class="contact-pill" href="mailto:sondoselsayed2004@gmail.com"><i class="ti ti-mail"></i> sondoselsayed2004@gmail.com</a>
+    <a class="contact-pill" href="https://linkedin.com/in/sondos-ahmed-547331248" target="_blank" rel="noopener"><i class="ti ti-brand-linkedin"></i> LinkedIn</a>
+  </div>
+</div>
+
+<hr class="divider" />
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-eyebrow">What I work with</p>
+  <h2 class="section-title">Skills & Technologies</h2>
+  <div class="skills-grid">
+    <span class="skill-tag featured">Flutter</span>
+    <span class="skill-tag featured">Dart</span>
+    <span class="skill-tag featured">Node.js</span>
+    <span class="skill-tag featured">Express.js</span>
+    <span class="skill-tag featured">REST API</span>
+    <span class="skill-tag featured">Firebase</span>
+    <span class="skill-tag">SQL</span>
+    <span class="skill-tag">MongoDB</span>
+    <span class="skill-tag">JavaScript</span>
+    <span class="skill-tag">Python</span>
+    <span class="skill-tag">Java</span>
+    <span class="skill-tag">C++</span>
+    <span class="skill-tag">C#</span>
+    <span class="skill-tag">JWT Auth</span>
+    <span class="skill-tag">Git / GitHub</span>
+    <span class="skill-tag">Arduino</span>
+    <span class="skill-tag">ESP8266 / ESP32</span>
+    <span class="skill-tag">FastAPI</span>
+    <span class="skill-tag">OOP</span>
+    <span class="skill-tag">Agile</span>
+    <span class="skill-tag">Problem Solving</span>
+    <span class="skill-tag">Team Leadership</span>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-eyebrow">What I've built</p>
+  <h2 class="section-title">Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon" style="background:rgba(167,139,250,0.12);"><i class="ti ti-microphone" style="color:#a78bfa;"></i></div>
+        <span class="project-badge" style="background:rgba(167,139,250,0.12);color:#a78bfa;">Graduation project</span>
+      </div>
+      <h3>Confidex</h3>
+      <p>AI-based presentation & interview evaluation platform. Cross-platform mobile app with real-time feedback and modular backend.</p>
+      <div class="tags">
+        <span class="tag" style="background:rgba(167,139,250,0.12);color:#a78bfa;">Flutter</span>
+        <span class="tag" style="background:rgba(167,139,250,0.12);color:#a78bfa;">Dart</span>
+        <span class="tag" style="background:rgba(167,139,250,0.12);color:#a78bfa;">Node.js</span>
+        <span class="tag" style="background:rgba(167,139,250,0.12);color:#a78bfa;">Firebase</span>
+        <span class="tag" style="background:rgba(167,139,250,0.12);color:#a78bfa;">SQL</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon" style="background:rgba(45,212,191,0.1);"><i class="ti ti-pill" style="color:#2dd4bf;"></i></div>
+      </div>
+      <h3>PharmaCare</h3>
+      <p>Full-stack online pharmacy with role-based access for patients, pharmacists, and admins. Prescription upload, inventory, and secure checkout.</p>
+      <div class="tags">
+        <span class="tag" style="background:rgba(45,212,191,0.1);color:#2dd4bf;">Node.js</span>
+        <span class="tag" style="background:rgba(45,212,191,0.1);color:#2dd4bf;">Express.js</span>
+        <span class="tag" style="background:rgba(45,212,191,0.1);color:#2dd4bf;">SQL</span>
+        <span class="tag" style="background:rgba(45,212,191,0.1);color:#2dd4bf;">JWT</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon" style="background:rgba(96,165,250,0.1);"><i class="ti ti-book" style="color:#60a5fa;"></i></div>
+      </div>
+      <h3>Online Course Platform</h3>
+      <p>Scalable e-learning backend with 20+ documented REST endpoints, user auth, course management, and enrollment workflows.</p>
+      <div class="tags">
+        <span class="tag" style="background:rgba(96,165,250,0.1);color:#60a5fa;">Node.js</span>
+        <span class="tag" style="background:rgba(96,165,250,0.1);color:#60a5fa;">MongoDB</span>
+        <span class="tag" style="background:rgba(96,165,250,0.1);color:#60a5fa;">Postman</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon" style="background:rgba(251,191,36,0.1);"><i class="ti ti-message-2" style="color:#fbbf24;"></i></div>
+      </div>
+      <h3>NLP Spam Detector</h3>
+      <p>Spam detection using TF-IDF with Naive Bayes, Logistic Regression & SVM comparison. Live Streamlit app with real-time metrics.</p>
+      <div class="tags">
+        <span class="tag" style="background:rgba(251,191,36,0.1);color:#fbbf24;">Python</span>
+        <span class="tag" style="background:rgba(251,191,36,0.1);color:#fbbf24;">Streamlit</span>
+        <span class="tag" style="background:rgba(251,191,36,0.1);color:#fbbf24;">NLP</span>
+        <span class="tag" style="background:rgba(251,191,36,0.1);color:#fbbf24;">scikit-learn</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon" style="background:rgba(249,115,22,0.1);"><i class="ti ti-car" style="color:#f97316;"></i></div>
+      </div>
+      <h3>Smart Parking System</h3>
+      <p>RFID-based vehicle access control with real-time slot availability tracking and automated entry/exit logging.</p>
+      <div class="tags">
+        <span class="tag" style="background:rgba(249,115,22,0.1);color:#f97316;">RFID</span>
+        <span class="tag" style="background:rgba(249,115,22,0.1);color:#f97316;">IoT</span>
+        <span class="tag" style="background:rgba(249,115,22,0.1);color:#f97316;">C++</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon" style="background:rgba(74,222,128,0.1);"><i class="ti ti-cpu" style="color:#4ade80;"></i></div>
+      </div>
+      <h3>Gesture Robotic Arm</h3>
+      <p>IoT robotic arm replicating human hand movements using a MediaPipe tracking pipeline and ESP32 to drive servo motors.</p>
+      <div class="tags">
+        <span class="tag" style="background:rgba(74,222,128,0.1);color:#4ade80;">ESP32</span>
+        <span class="tag" style="background:rgba(74,222,128,0.1);color:#4ade80;">MediaPipe</span>
+        <span class="tag" style="background:rgba(74,222,128,0.1);color:#4ade80;">Python</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon" style="background:rgba(244,114,182,0.1);"><i class="ti ti-credit-card" style="color:#f472b6;"></i></div>
+      </div>
+      <h3>ATM Simulator</h3>
+      <p>Java-based ATM simulator using OOP principles with a GUI, supporting withdrawal, deposit, balance inquiry, and authentication.</p>
+      <div class="tags">
+        <span class="tag" style="background:rgba(244,114,182,0.1);color:#f472b6;">Java</span>
+        <span class="tag" style="background:rgba(244,114,182,0.1);color:#f472b6;">OOP</span>
+        <span class="tag" style="background:rgba(244,114,182,0.1);color:#f472b6;">GUI</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <div class="project-icon" style="background:rgba(45,212,191,0.1);"><i class="ti ti-robot" style="color:#2dd4bf;"></i></div>
+      </div>
+      <h3>IoT Pet Feeder</h3>
+      <p>Automated feeding robot with RTC scheduling, ultrasonic bowl detection, and Wi-Fi remote control via ESP8266 mobile app.</p>
+      <div class="tags">
+        <span class="tag" style="background:rgba(45,212,191,0.1);color:#2dd4bf;">Arduino</span>
+        <span class="tag" style="background:rgba(45,212,191,0.1);color:#2dd4bf;">ESP8266</span>
+        <span class="tag" style="background:rgba(45,212,191,0.1);color:#2dd4bf;">C++</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-eyebrow">Where I've worked</p>
+  <h2 class="section-title">Experience</h2>
+  <div class="exp-list">
+    <div class="exp-item">
+      <div>
+        <p class="exp-title">Back-End Developer Intern — Node.js</p>
+        <p class="exp-company">AiTB Academy · Cairo, Egypt</p>
+        <ul class="exp-bullets">
+          <li>Engineered 15+ RESTful APIs using Node.js and Express.js</li>
+          <li>Architected SQL database schemas and optimized queries for efficient data flow</li>
+          <li>Implemented JWT-based authentication and authorization</li>
+          <li>Collaborated in a 5-member team with Git/GitHub for code reviews and version control</li>
+        </ul>
+      </div>
+      <span class="exp-date">Aug 2025</span>
+    </div>
+    <div class="exp-item">
+      <div>
+        <p class="exp-title">Organizer — Minoan Robo Sports Competition</p>
+        <p class="exp-company">Cairo, Egypt</p>
+        <ul class="exp-bullets">
+          <li>Coordinated logistics and managed 50+ participants across the robotics competition</li>
+          <li>Supervised competition flow and guided teams throughout the event</li>
+        </ul>
+      </div>
+      <span class="exp-date">2024</span>
+    </div>
+    <div class="exp-item">
+      <div>
+        <p class="exp-title">Volunteer — Minoan Robo Sports Competition</p>
+        <p class="exp-company">Cairo, Egypt</p>
+        <ul class="exp-bullets">
+          <li>Assisted event organization and supported competitors during the robotics competition</li>
+        </ul>
+      </div>
+      <span class="exp-date">2023</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <p class="section-eyebrow">Credentials</p>
+  <h2 class="section-title">Certifications</h2>
+  <div class="certs-grid">
+    <div class="cert-card"><i class="ti ti-certificate"></i><span>Flutter Development Diploma — Route IT Training Center, 2025</span></div>
+    <div class="cert-card"><i class="ti ti-certificate"></i><span>Back-end (Node.js) Diploma — AiTB Academy, 2025</span></div>
+    <div class="cert-card"><i class="ti ti-certificate"></i><span>Microsoft 365 Specialist</span></div>
+    <div class="cert-card"><i class="ti ti-certificate"></i><span>Learning Data Analytics: Foundations — LinkedIn Learning, Jul 2025</span></div>
+    <div class="cert-card"><i class="ti ti-certificate"></i><span>ECPC Certificate — Honorable Mention, ICPC, Aug 2023</span></div>
+    <div class="cert-card"><i class="ti ti-certificate"></i><span>AI & Machine Learning Foundations — Sprints</span></div>
+  </div>
+</section>
+
+<footer>
+  <p>Sondos Ahmed Mohamed Elsayed &nbsp;·&nbsp; Cairo, Egypt &nbsp;·&nbsp; <a href="mailto:sondoselsayed2004@gmail.com" style="color:var(--accent);text-decoration:none;">sondoselsayed2004@gmail.com</a></p>
+</footer>
+
+</body>
+</html>
